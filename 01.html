@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PatriRail - Train Booking Demo</title>
+    <link rel="stylesheet" href="01.css">
+</head>
+
+<body>
+    <header>
+        <h1>🚆 PatriRail</h1>
+        <nav>
+            <button onclick="show('search')">Book ticket</button>
+            <button onclick="show('status')">PNR status</button>
+        </nav>
+    </header>
+    <main>
+        <div class="hero">
+            <h2>Your next journey starts here</h2>
+            <p>Pick your stations, choose a class and book a demo ticket.</p>
+        </div>
+        <p id="msg" role="alert"></p>
+
+        <section id="search">
+            <form class="box" onsubmit="findTrains(event)">
+                <h2>Where are you going?</h2>
+                <div class="grid">
+                    <label>From <select id="from"></select></label>
+                    <label>To <select id="to"></select></label>
+                    <label>Journey date <input type="date" id="date" required></label>
+                </div>
+                <button>Search trains</button>
+            </form>
+            <div id="results"></div>
+        </section>
+
+        <section id="passenger" hidden>
+            <form class="box" onsubmit="book(event)">
+                <h2>Passenger details</h2>
+                <p id="summary"></p>
+                <div class="grid">
+                    <label>Name <input id="name" required></label>
+                    <label>Age <input id="age" type="number" min="1" max="120" required></label>
+                    <label>Berth <select id="berth">
+                            <option>Lower</option>
+                            <option>Middle</option>
+                            <option>Upper</option>
+                            <option>Side</option>
+                        </select></label>
+                </div>
+                <button>Book ticket</button>
+            </form>
+        </section>
+
+        <section id="status" hidden>
+            <form class="box" onsubmit="checkPNR(event)">
+                <h2>Check PNR status</h2>
+                <div class="grid"><label>PNR number <input id="pnr" required></label></div>
+                <button>Check status</button>
+            </form>
+        </section>
+
+        <div id="ticket" class="box" hidden></div>
+    </main>
+    <footer>
+        <p><strong>🚆 PatriRail</strong></p>
+        <p>Search, book and check your PNR in one place.</p>Practice project. Trains and fares are made up, and no real
+        ticket is booked.
+    </footer>
+
+    <script src="01.js"></script>
+</body>
+
+</html>
